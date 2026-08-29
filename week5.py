@@ -28,6 +28,42 @@ def even_count(n):
         return 1 + even_count(n//10)
     return even_count(n//10)
 
+def count_given_digits(n, c):
+    if  n == 0:
+        return 0
+    if n % 10  == c:
+        return 1 + count_given_digits(n//10,c)
+    return count_given_digits(n//10,c)
+def count_item(lst):
+    if lst == []:
+        return 0
+    return 1 + count_item(lst[:-1])
+def count_even_item(lst):
+    if lst == []:
+        return 0
+    if lst[-1] % 2 == 0:
+        return 1 + count_even_item(lst[:-1])
+    return count_even_item(lst[:-1])
+def count_odd_item(lst):
+    if lst == []:
+        return 0
+    if lst[-1] % 2 != 0:
+        return 1 + count_odd_item(lst[:-1])
+    return count_odd_item(lst[:-1])
+def count_given_item(lst,c):
+    if lst == []:
+        return 0
+    if lst[-1] == c:
+        return 1 + count_given_item(lst[:-1],c)
+    return count_given_item(lst[:-1],c)
+def count_given_item2(lst,c):
+    if lst == []:
+        return 0
+    if lst[0] == c:
+        return 1 + count_given_item(lst[1:],c)
+    return count_given_item(lst[1:],c)
+
+
 
 
 def main():
@@ -35,7 +71,13 @@ def main():
    # print(count_num(10))
    # print(sum_num(8))
    # print(digit_count(897))
-   print(even_count(1234))
+   #print(even_count(1234))
+   #print(count_given_digits(734717,7))
+   #print(count_item([1,2,3,4,5]))
+    print(count_even_item([1,2,3,4,5]))
+    print(count_odd_item([1, 2, 3, 4, 5]))
+    print(count_given_item([1,2,3,4,5,25,5],5))
+    print(count_given_item2([1, 2, 3, 4, 5, 25, 5], 5))
 
 if __name__ == "__main__":
     main()
