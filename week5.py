@@ -1,3 +1,4 @@
+
 def rec(n):
     #based case/ exit case
     if n == 0:
@@ -62,8 +63,16 @@ def count_given_item2(lst,c):
     if lst[0] == c:
         return 1 + count_given_item(lst[1:],c)
     return count_given_item(lst[1:],c)
-
-
+def count_cha(mystr):
+    if mystr == "":
+        return 0
+    return 1 + count_cha(mystr[:-1])
+def count_Capitalcha(mystr):
+    if mystr == "":
+        return 0
+    if mystr[-1].isupper() == True:
+        return 1 + count_cha(mystr[:-1])
+    return count_cha(mystr[:-1])
 
 
 def main():
@@ -74,10 +83,11 @@ def main():
    #print(even_count(1234))
    #print(count_given_digits(734717,7))
    #print(count_item([1,2,3,4,5]))
-    print(count_even_item([1,2,3,4,5]))
-    print(count_odd_item([1, 2, 3, 4, 5]))
-    print(count_given_item([1,2,3,4,5,25,5],5))
-    print(count_given_item2([1, 2, 3, 4, 5, 25, 5], 5))
-
+    #print(count_even_item([1,2,3,4,5]))
+    #print(count_odd_item([1, 2, 3, 4, 5]))
+    #print(count_given_item([1,2,3,4,5,25,5],5))
+    #print(count_given_item2([1, 2, 3, 4, 5, 25, 5], 5))
+    #print(count_cha("Watermelon"))
+    print(count_Capitalcha("Watermelon"))
 if __name__ == "__main__":
     main()
